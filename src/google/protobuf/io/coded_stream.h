@@ -681,11 +681,14 @@ class PROTOBUF_EXPORT PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED
   // and trims the underlying stream to the location of ptr.
   PROTOBUF_FUTURE_ADD_EARLY_NODISCARD uint8_t* Trim(uint8_t* ptr);
 
+  // Returns true if at least kSlopBytes are available to write at ptr.
+  [[nodiscard]] bool HasSpace(const uint8_t* ptr) const { return ptr < end_; }
+
   // After this it's guaranteed you can safely write kSlopBytes to ptr. This
   // will never fail! The underlying stream can produce an error. Use HadError
   // to check for errors.
   [[nodiscard]] uint8_t* EnsureSpace(uint8_t* ptr) {
-    if (ABSL_PREDICT_FALSE(ptr >= end_)) {
+    if (ABSL_PREDICT_FALSE(!HasSpace(ptr))) {
       return EnsureSpaceFallback(ptr);
     }
     return ptr;
