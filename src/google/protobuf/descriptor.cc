@@ -148,17 +148,16 @@ constexpr size_t Max(T a, Ts... b) {
   return Max(a, Max(b...));
 }
 
-template <typename T>
-constexpr size_t EffectiveAlignof() {
-  // `char` is special in that it gets aligned to 8. It is where we drop the
-  // trivial structs.
-  return std::is_same<T, char>::value ? 8 : alignof(T);
-}
+// 8-byte-aligned storage unit for trivially destructible descriptor structs.
+// Kept separate from `char` so byte-aligned strings pack without 8-byte
+// padding.
+struct alignas(8) TrivialBlock {
+  char bytes[8];
+};
 
 template <int align, typename U, typename... T>
 using AppendIfAlign =
-    typename std::conditional<EffectiveAlignof<U>() == align, void (*)(T..., U),
-                              void (*)(T...)>::type;
+    std::conditional_t<alignof(U) == align, void (*)(T..., U), void (*)(T...)>;
 
 // Metafunction to sort types in descending order of alignment.
 // Useful for the flat allocator to ensure proper alignment of all elements
@@ -299,7 +298,7 @@ class FlatAllocation {
     using PrevType =
         typename std::tuple_element<prev_type_index, std::tuple<T...>>::type;
     // Ensure the types are properly aligned.
-    static_assert(EffectiveAlignof<PrevType>() >= EffectiveAlignof<U>(), "");
+    static_assert(alignof(PrevType) >= alignof(U), "");
     return type_index == 0 ? RoundUpTo<kMaxAlign>(sizeof(FlatAllocation))
                            : ends_.template Get<PrevType>();
   }
@@ -329,8 +328,9 @@ class FlatAllocation {
 
   template <typename U>
   bool Init() {
-    // Skip for the `char` block. No need to zero initialize it.
-    if (std::is_same<U, char>::value) return true;
+    // Skip trivial buckets (`char`, `TrivialBlock`). No need to zero
+    // initialize them.
+    if (std::is_trivially_destructible_v<U>) return true;
     for (char *p = data() + BeginOffset<U>(), *end = data() + EndOffset<U>();
          p != end; p += sizeof(U)) {
       ::new (p) U{};
@@ -340,7 +340,7 @@ class FlatAllocation {
 
   template <typename U>
   bool Destroy() {
-    if (std::is_trivially_destructible<U>::value) return true;
+    if (std::is_trivially_destructible_v<U>) return true;
     for (U *it = Begin<U>(), *end = End<U>(); it != end; ++it) {
       it->~U();
     }
@@ -381,44 +381,28 @@ class FlatAllocatorImpl {
     // We can't call PlanArray after FinalizePlanning has been called.
     ABSL_CHECK(!has_allocated());
     ABSL_DCHECK_GE(array_size, 0);
-    if (std::is_trivially_destructible<U>::value) {
-      // Trivial types are aligned to 8 bytes.
-      static_assert(alignof(U) <= 8, "");
-      int64_t bytes =
-          RoundUpTo<8>(static_cast<int64_t>(array_size) * sizeof(U));
-      int& total_char = total_.template Get<char>();
-      int64_t sum = static_cast<int64_t>(total_char) + bytes;
-      if (sum > std::numeric_limits<int>::max()) {
-        overflow_ = true;
-      }
-      total_char = static_cast<int>(sum);
-    } else {
-      // Since we can't use `if constexpr`, just make the expression compile
-      // when this path is not taken.
-      using TypeToUse =
-          typename std::conditional<std::is_trivially_destructible<U>::value,
-                                    char, U>::type;
-      int& total_type = total_.template Get<TypeToUse>();
-      int64_t sum = static_cast<int64_t>(total_type) + array_size;
-      if (sum > std::numeric_limits<int>::max()) {
-        overflow_ = true;
-      }
-      total_type = static_cast<int>(sum);
+    using TypeToUse = BucketType<U>;
+    int& total_type = total_.template Get<TypeToUse>();
+    int64_t sum =
+        static_cast<int64_t>(total_type) + PlannedUnits<U>(array_size);
+    if (sum > std::numeric_limits<int>::max()) {
+      overflow_ = true;
     }
+    total_type = static_cast<int>(sum);
   }
 
   template <typename U>
   U* AllocateArray(int array_size) {
-    constexpr bool trivial = std::is_trivially_destructible<U>::value;
-    using TypeToUse = typename std::conditional<trivial, char, U>::type;
+    using TypeToUse = BucketType<U>;
 
     // We can only allocate after FinalizePlanning has been called.
     ABSL_CHECK(has_allocated());
+    ABSL_DCHECK_GE(array_size, 0);
 
     TypeToUse*& data = pointers_.template Get<TypeToUse>();
     int& used = used_.template Get<TypeToUse>();
-    U* res = reinterpret_cast<U*>(data + used);
-    used += trivial ? RoundUpTo<8>(array_size * sizeof(U)) : array_size;
+    U* res = reinterpret_cast<U*>(reinterpret_cast<char*>(data + used));
+    used += static_cast<int>(PlannedUnits<U>(array_size));
     ABSL_CHECK_LE(used, total_.template Get<TypeToUse>());
     return res;
   }
@@ -482,6 +466,7 @@ class FlatAllocatorImpl {
   }
 
   absl::string_view AllocateStringView(const absl::string_view name) {
+    if (name.empty()) return "";
     char* res = AllocateArray<char>(name.size());
     memcpy(res, name.data(), name.size());
     return {res, name.size()};
@@ -604,9 +589,26 @@ class FlatAllocatorImpl {
   }
 
  private:
-  bool has_allocated() const {
-    return pointers_.template Get<char>() != nullptr;
+  template <typename U>
+  using BucketType = std::conditional_t<
+      !std::is_trivially_destructible_v<U>, U,
+      std::conditional_t<alignof(U) == 1, char, TrivialBlock>>;
+
+  template <typename U>
+  static int64_t PlannedUnits(int array_size) {
+    if (!std::is_trivially_destructible_v<U>) {
+      return array_size;
+    }
+    static_assert(alignof(U) <= alignof(TrivialBlock), "");
+    if (alignof(U) == 1) {
+      return static_cast<int64_t>(array_size) * static_cast<int64_t>(sizeof(U));
+    }
+    return (static_cast<int64_t>(array_size) * static_cast<int64_t>(sizeof(U)) +
+            static_cast<int64_t>(sizeof(TrivialBlock)) - 1) /
+           static_cast<int64_t>(sizeof(TrivialBlock));
   }
+
+  bool has_allocated() const { return flat_alloc_ != nullptr; }
 
   enum class FieldNameCase { kAllLower, kSnakeCase, kOther };
   FieldNameCase GetFieldNameCase(const absl::string_view name) {
@@ -630,7 +632,7 @@ class FlatAllocatorImpl {
     return true;
   }
 
-  const FlatAllocation<T...>* flat_alloc_;
+  const FlatAllocation<T...>* flat_alloc_ = nullptr;
   TypeMap<PointerT, T...> pointers_;
   TypeMap<IntT, T...> total_;
   TypeMap<IntT, T...> used_;
@@ -1317,8 +1319,8 @@ namespace internal {
 // necessarily in the same order.
 class FlatAllocator
     : public decltype(ApplyTypeList<FlatAllocatorImpl>(
-          SortByAlignment<char, std::string, SourceCodeInfo,
-                          FileDescriptorTables, FeatureSet,
+          SortByAlignment<char, TrivialBlock, std::string, SourceCodeInfo,
+                          FileDescriptorTables,
                           // Option types
                           MessageOptions, FieldOptions, EnumOptions,
                           EnumValueOptions, ExtensionRangeOptions, OneofOptions,
