@@ -4323,6 +4323,46 @@ class OversizeProtosTest(unittest.TestCase):
     self.addCleanup(api_implementation._c_module.SetAllowOversizeProtos, False)
     self.assertGreater(msg.ByteSize(), 0)
 
+  @unittest.skipIf(
+      api_implementation.Type() != 'upb',
+      'Merge depth limit is only enforced in upb.',
+  )
+  def testMergeFromExceedingDefaultDepth(self):
+    def make_chain(depth, value):
+      msg = unittest_pb2.TestRecursiveMessage()
+      sub = msg
+      for _ in range(depth):
+        sub = sub.a
+      sub.i = value
+      return msg
+
+    def leaf_value(msg, depth):
+      sub = msg
+      for _ in range(depth):
+        sub = sub.a
+      return sub.i
+
+    api_implementation._c_module.SetAllowOversizeProtos(False)
+    src_ok = make_chain(100, 42)
+    dst_ok = unittest_pb2.TestRecursiveMessage()
+    dst_ok.MergeFrom(src_ok)
+    self.assertEqual(leaf_value(dst_ok, 100), 42)
+
+    src_deep = make_chain(101, 7)
+    dst_deep = unittest_pb2.TestRecursiveMessage()
+    with self.assertRaises(RecursionError):
+      dst_deep.MergeFrom(src_deep)
+
+    api_implementation._c_module.SetAllowOversizeProtos(True)
+    self.addCleanup(api_implementation._c_module.SetAllowOversizeProtos, False)
+    dst_empty = unittest_pb2.TestRecursiveMessage()
+    dst_empty.MergeFrom(src_deep)
+    self.assertEqual(leaf_value(dst_empty, 101), 7)
+
+    dst_full = make_chain(101, 1)
+    dst_full.MergeFrom(src_deep)
+    self.assertEqual(leaf_value(dst_full, 101), 7)
+
   def testRecursionMap(self):
     depth = 50
     msg = more_messages_pb2.TestRecursiveMapMessage()
@@ -4445,14 +4485,16 @@ class SameTreeCopyAndMergeTest(unittest.TestCase):
 
   def testMergeFromOneofChildReleasedDuringMerge(self):
     msg = test_proto2_pb2.OneofTreeTestMessage()
-    src = msg.recursive_choice
-    src.wrapped_leaf.leaf.value = 42
+    released = msg.recursive_choice
+    released.wrapped_leaf.leaf.value = 42
+    src = test_proto2_pb2.OneofTreeTestMessage()
+    src.wrapped_leaf.leaf.value = 7
     msg.MergeFrom(src)
     self.assertEqual(msg.WhichOneof('choice'), 'wrapped_leaf')
-    self.assertEqual(msg.wrapped_leaf.leaf.value, 42)
-    self.assertEqual(src.wrapped_leaf.leaf.value, 42)
+    self.assertEqual(msg.wrapped_leaf.leaf.value, 7)
+    self.assertEqual(released.wrapped_leaf.leaf.value, 42)
     msg.wrapped_leaf.leaf.value = 99
-    self.assertEqual(src.wrapped_leaf.leaf.value, 42)
+    self.assertEqual(released.wrapped_leaf.leaf.value, 42)
 
   def testExtendRepeatedScalarFromOtherOneofArm(self):
     msg = test_proto2_pb2.OneofTreeTestMessage()
@@ -4498,6 +4540,12 @@ class AncestorCopyAndMergeTest(unittest.TestCase):
         AssertionError, 'Cannot merge a message into a submessage of itself'
     ):
       descendant.MergeFrom(ancestor)
+
+  def assertMergeFromDescendantRaises(self, ancestor, descendant):
+    with self.assertRaisesRegex(
+        AssertionError, 'Cannot merge a submessage into an ancestor of itself'
+    ):
+      ancestor.MergeFrom(descendant)
 
   def testCopyFromAncestorRaisesAcrossAllFieldKinds(self):
     # Present singular submessage: existing destination fields must survive.
@@ -4606,6 +4654,127 @@ class AncestorCopyAndMergeTest(unittest.TestCase):
     ext_elem = msg.Extensions[test_proto2_pb2.ext_children].add()
     self.assertMergeIntoDescendantRaises(msg, ext_elem)
 
+  @unittest.skip('Will be enabled in the next breaking release')
+  def testMergeFromDescendantRaisesAcrossAllFieldKinds(self):
+    msg = test_proto2_pb2.OneofTreeTestMessage()
+    msg.direct_leaf.value = 10
+    msg.child.direct_leaf.value = 42
+    self.assertMergeFromDescendantRaises(msg, msg.child)
+    self.assertEqual(msg.direct_leaf.value, 10)
+    self.assertEqual(msg.child.direct_leaf.value, 42)
+
+    # Unset singular submessage: must not promote `child`.
+    msg = test_proto2_pb2.OneofTreeTestMessage()
+    msg.direct_leaf.value = 10
+    unset_child = msg.child
+    self.assertMergeFromDescendantRaises(msg, unset_child)
+    self.assertFalse(msg.HasField('child'))
+
+    # Nested unset submessage under an unset parent stub.
+    msg = test_proto2_pb2.OneofTreeTestMessage()
+    c1 = msg.child
+    c2 = c1.child
+    self.assertMergeFromDescendantRaises(c1, c2)
+    self.assertFalse(msg.HasField('child'))
+    self.assertFalse(c1.HasField('child'))
+
+    # Inactive oneof submessage: must not switch the active oneof arm.
+    msg = test_proto2_pb2.OneofTreeTestMessage()
+    inactive = msg.recursive_choice
+    msg.direct_leaf.value = 7
+    self.assertMergeFromDescendantRaises(msg, inactive)
+    self.assertEqual(msg.WhichOneof('choice'), 'direct_leaf')
+    self.assertEqual(msg.direct_leaf.value, 7)
+
+    # Active oneof submessage.
+    msg = test_proto2_pb2.OneofTreeTestMessage()
+    src = msg.recursive_choice
+    src.wrapped_leaf.leaf.value = 42
+    self.assertMergeFromDescendantRaises(msg, src)
+    self.assertEqual(msg.WhichOneof('choice'), 'recursive_choice')
+    self.assertEqual(src.wrapped_leaf.leaf.value, 42)
+
+    # Deep chain, repeated element, map entry, and singular/repeated extensions.
+    msg = test_proto2_pb2.OneofTreeTestMessage()
+    msg.child.child.direct_leaf.value = 1
+    self.assertMergeFromDescendantRaises(msg, msg.child.child)
+
+    elem = msg.children.add()
+    self.assertMergeFromDescendantRaises(msg, elem)
+
+    entry = msg.child_map['a']
+    self.assertMergeFromDescendantRaises(msg, entry)
+
+    ext_sub = msg.Extensions[test_proto2_pb2.ext_child]
+    self.assertMergeFromDescendantRaises(msg, ext_sub)
+
+    ext_elem = msg.Extensions[test_proto2_pb2.ext_children].add()
+    self.assertMergeFromDescendantRaises(msg, ext_elem)
+
+  def testMergeFromDescendantWarnsInOss(self):
+    expected = (
+        'Merging a submessage into an ancestor of itself will raise '
+        'AssertionError in a future release.'
+    )
+    msg = test_proto2_pb2.OneofTreeTestMessage()
+    msg.direct_leaf.value = 10
+    msg.child.direct_leaf.value = 42
+    with warnings.catch_warnings(record=True) as caught:
+      warnings.simplefilter('always', FutureWarning)
+      msg.MergeFrom(msg.child)
+    self.assertTrue(
+        any(
+            issubclass(w.category, FutureWarning)
+            and expected in str(w.message)
+            for w in caught
+        ),
+        f'Expected FutureWarning with {expected!r}, got {caught!r}',
+    )
+    with warnings.catch_warnings():
+      warnings.simplefilter('error', FutureWarning)
+      def assert_warns_as_error(ancestor, descendant):
+        with self.assertRaises(FutureWarning) as ctx:
+          ancestor.MergeFrom(descendant)
+        self.assertIn(expected, str(ctx.exception))
+      msg = test_proto2_pb2.OneofTreeTestMessage()
+      msg.direct_leaf.value = 10
+      msg.child.direct_leaf.value = 42
+      assert_warns_as_error(msg, msg.child)
+      self.assertEqual(msg.direct_leaf.value, 10)
+      self.assertEqual(msg.child.direct_leaf.value, 42)
+      msg = test_proto2_pb2.OneofTreeTestMessage()
+      msg.direct_leaf.value = 10
+      unset_child = msg.child
+      assert_warns_as_error(msg, unset_child)
+      self.assertFalse(msg.HasField('child'))
+      msg = test_proto2_pb2.OneofTreeTestMessage()
+      c1 = msg.child
+      c2 = c1.child
+      assert_warns_as_error(c1, c2)
+      self.assertFalse(msg.HasField('child'))
+      self.assertFalse(c1.HasField('child'))
+      msg = test_proto2_pb2.OneofTreeTestMessage()
+      inactive = msg.recursive_choice
+      msg.direct_leaf.value = 7
+      assert_warns_as_error(msg, inactive)
+      self.assertEqual(msg.WhichOneof('choice'), 'direct_leaf')
+      self.assertEqual(msg.direct_leaf.value, 7)
+      msg = test_proto2_pb2.OneofTreeTestMessage()
+      src = msg.recursive_choice
+      src.wrapped_leaf.leaf.value = 42
+      assert_warns_as_error(msg, src)
+      self.assertEqual(msg.WhichOneof('choice'), 'recursive_choice')
+      self.assertEqual(src.wrapped_leaf.leaf.value, 42)
+      msg = test_proto2_pb2.OneofTreeTestMessage()
+      msg.child.child.direct_leaf.value = 1
+      assert_warns_as_error(msg, msg.child.child)
+      assert_warns_as_error(msg, msg.children.add())
+      assert_warns_as_error(msg, msg.child_map['a'])
+      assert_warns_as_error(msg, msg.Extensions[test_proto2_pb2.ext_child])
+      assert_warns_as_error(
+          msg, msg.Extensions[test_proto2_pb2.ext_children].add()
+      )
+
   def testMapMergeFromAncestorMapRaises(self):
     msg = test_proto2_pb2.OneofTreeTestMessage()
     entry = msg.child_map['a']
@@ -4666,6 +4835,9 @@ class AncestorCopyAndMergeTest(unittest.TestCase):
     detached_child.CopyFrom(msg)
     self.assertEqual(detached_child.direct_leaf.value, 50)
     self.assertFalse(msg.HasField('child'))
+    detached_child.direct_leaf.value = 55
+    msg.MergeFrom(detached_child)
+    self.assertEqual(msg.direct_leaf.value, 55)
 
     # Replaced active oneof arm is detached from `msg`.
     msg = test_proto2_pb2.OneofTreeTestMessage()
