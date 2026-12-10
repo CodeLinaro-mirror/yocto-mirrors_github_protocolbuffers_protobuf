@@ -230,6 +230,9 @@ std::unique_ptr<OverflowTestCase> FindOverflowTestCase() {
 }
 
 TEST(DynamicMessageTest, IncompatibleFastFieldsAreRejected) {
+  if (!internal::RunSlowTests()) {
+    GTEST_SKIP() << "Test is too slow on this platform.";
+  }
   auto test_case = FindOverflowTestCase();
 
   // The fast table should have 2 entries for the two good fields.

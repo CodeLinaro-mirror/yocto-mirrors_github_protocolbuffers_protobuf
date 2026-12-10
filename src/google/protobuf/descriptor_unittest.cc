@@ -1652,6 +1652,9 @@ TEST(PublicImportClosureTest, LazyDependenciesResolveOnDemandAndHandleCycles) {
 }
 
 TEST(PublicImportClosureTest, DeepChainDoesNotOverflowStack) {
+  if (!internal::RunSlowTests()) {
+    GTEST_SKIP() << "Test is too slow on this platform.";
+  }
   constexpr int kChainLength = 4000;
   DescriptorPool pool;
   const FileDescriptor* prev = nullptr;

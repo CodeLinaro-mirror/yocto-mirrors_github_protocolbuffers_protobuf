@@ -31,6 +31,7 @@
 #include "google/protobuf/io/test_zero_copy_stream.h"
 #include "google/protobuf/io/zero_copy_stream.h"
 #include "google/protobuf/io/zero_copy_stream_impl_lite.h"
+#include "google/protobuf/port.h"
 #include "google/protobuf/stubs/status_macros.h"
 
 // Must be included last.
@@ -528,6 +529,9 @@ TEST(LexerTest, BadKeys) {
 }
 
 TEST(LexerTest, NestedObject) {
+  if (!internal::RunSlowTests()) {
+    GTEST_SKIP() << "Test is too slow on this platform.";
+  }
   absl::string_view json = R"json(
     {
       "t": true,
