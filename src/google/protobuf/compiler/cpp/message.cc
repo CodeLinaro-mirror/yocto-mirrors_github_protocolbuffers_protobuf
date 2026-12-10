@@ -1739,10 +1739,20 @@ void MessageGenerator::GenerateClassDefinition(io::Printer* p) {
               .WithSuffix(""),
           {"decl_dtor",
            [&] {
-             if (HasSimpleBaseClass(descriptor_, options_)) return;
+             if (HasSimpleBaseClass(descriptor_, options_)) {
+               // For messages using simple base classes, having no destructor
+               // allows our vtable to share the same destructor as every other
+               // message with a simple base class.  This works only as long as
+               // we have no fields needing destruction, of course.  (No strings
+               // or extensions)
+               return;
+             }
 
              p->Emit(R"cc(
-               ~$Msg$() PROTOBUF_FINAL;
+               PROTOBUF_ALWAYS_INLINE ~$Msg$() PROTOBUF_FINAL {
+                 // @@protoc_insertion_point(destructor:$full_name$)
+                 SharedDtor(*this);
+               }
              )cc");
            }},
           {"decl_annotate", [&] { GenerateAnnotationDecl(p); }},
@@ -2740,8 +2750,7 @@ void MessageGenerator::GenerateSharedDestructorCode(io::Printer* p) {
           {"impl_dtor", [&] { p->Emit("this_._impl_.~Impl_();\n"); }},
       },
       R"cc(
-        PROTOBUF_NO_CUSTOM_VTABLE_INLINE void $Msg$::SharedDtor(
-            MessageLite& self) {
+        void $Msg$::SharedDtor(MessageLite& self) {
           $Msg$& this_ = static_cast<$Msg$&>(self);
           $has_bit_consistency$;
           this_._internal_metadata_.Delete<$unknown_fields_type$>();
@@ -3157,23 +3166,6 @@ void MessageGenerator::GenerateStructors(io::Printer* p) {
 
   // Generate the shared constructor code.
   GenerateSharedConstructorCode(p);
-
-  // Generate the destructor.
-  if (HasSimpleBaseClass(descriptor_, options_)) {
-    // For messages using simple base classes, having no destructor
-    // allows our vtable to share the same destructor as every other
-    // message with a simple base class.  This works only as long as
-    // we have no fields needing destruction, of course.  (No strings
-    // or extensions)
-  } else {
-    p->Emit(
-        R"cc(
-          $Msg$::~$Msg$() {
-            // @@protoc_insertion_point(destructor:$full_name$)
-            SharedDtor(*this);
-          }
-        )cc");
-  }
 
   // Generate the shared destructor code.
   GenerateSharedDestructorCode(p);

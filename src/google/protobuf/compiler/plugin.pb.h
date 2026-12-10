@@ -146,7 +146,10 @@ class PROTOC_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED Version final : publi
 
  public:
   Version() : Version(nullptr) {}
-  ~Version() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~Version() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.compiler.Version)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(Version* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -370,7 +373,10 @@ class PROTOC_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CodeGeneratorResponse
 
  public:
   CodeGeneratorResponse_File() : CodeGeneratorResponse_File(nullptr) {}
-  ~CodeGeneratorResponse_File() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~CodeGeneratorResponse_File() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.compiler.CodeGeneratorResponse.File)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(CodeGeneratorResponse_File* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -608,7 +614,10 @@ class PROTOC_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CodeGeneratorResponse
 
  public:
   CodeGeneratorResponse() : CodeGeneratorResponse(nullptr) {}
-  ~CodeGeneratorResponse() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~CodeGeneratorResponse() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.compiler.CodeGeneratorResponse)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(CodeGeneratorResponse* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -870,7 +879,10 @@ class PROTOC_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CodeGeneratorRequest 
 
  public:
   CodeGeneratorRequest() : CodeGeneratorRequest(nullptr) {}
-  ~CodeGeneratorRequest() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~CodeGeneratorRequest() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.compiler.CodeGeneratorRequest)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(CodeGeneratorRequest* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {

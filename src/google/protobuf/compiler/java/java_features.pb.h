@@ -323,7 +323,10 @@ class PROTOC_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED JavaFeatures final : 
 
  public:
   JavaFeatures() : JavaFeatures(nullptr) {}
-  ~JavaFeatures() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~JavaFeatures() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:pb.JavaFeatures)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(JavaFeatures* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {

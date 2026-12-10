@@ -1229,7 +1229,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED UninterpretedOption
 
  public:
   UninterpretedOption_NamePart() : UninterpretedOption_NamePart(nullptr) {}
-  ~UninterpretedOption_NamePart() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~UninterpretedOption_NamePart() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.UninterpretedOption.NamePart)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(UninterpretedOption_NamePart* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -1434,7 +1437,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED SourceCodeInfo_Loca
 
  public:
   SourceCodeInfo_Location() : SourceCodeInfo_Location(nullptr) {}
-  ~SourceCodeInfo_Location() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~SourceCodeInfo_Location() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.SourceCodeInfo.Location)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(SourceCodeInfo_Location* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -1697,7 +1703,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GeneratedCodeInfo_A
 
  public:
   GeneratedCodeInfo_Annotation() : GeneratedCodeInfo_Annotation(nullptr) {}
-  ~GeneratedCodeInfo_Annotation() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~GeneratedCodeInfo_Annotation() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.GeneratedCodeInfo.Annotation)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(GeneratedCodeInfo_Annotation* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -1958,7 +1967,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED FieldOptions_Featur
 
  public:
   FieldOptions_FeatureSupport() : FieldOptions_FeatureSupport(nullptr) {}
-  ~FieldOptions_FeatureSupport() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~FieldOptions_FeatureSupport() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.FieldOptions.FeatureSupport)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(FieldOptions_FeatureSupport* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -2197,7 +2209,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED FieldOptions_Editio
 
  public:
   FieldOptions_EditionDefault() : FieldOptions_EditionDefault(nullptr) {}
-  ~FieldOptions_EditionDefault() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~FieldOptions_EditionDefault() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.FieldOptions.EditionDefault)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(FieldOptions_EditionDefault* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -2697,7 +2712,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED FeatureSet final : 
 
  public:
   FeatureSet() : FeatureSet(nullptr) {}
-  ~FeatureSet() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~FeatureSet() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.FeatureSet)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(FeatureSet* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -3302,7 +3320,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED ExtensionRangeOptio
 
  public:
   ExtensionRangeOptions_Declaration() : ExtensionRangeOptions_Declaration(nullptr) {}
-  ~ExtensionRangeOptions_Declaration() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~ExtensionRangeOptions_Declaration() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.ExtensionRangeOptions.Declaration)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(ExtensionRangeOptions_Declaration* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -3541,7 +3562,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED EnumDescriptorProto
 
  public:
   EnumDescriptorProto_EnumReservedRange() : EnumDescriptorProto_EnumReservedRange(nullptr) {}
-  ~EnumDescriptorProto_EnumReservedRange() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~EnumDescriptorProto_EnumReservedRange() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.EnumDescriptorProto.EnumReservedRange)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(EnumDescriptorProto_EnumReservedRange* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -3740,7 +3764,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED DescriptorProto_Res
 
  public:
   DescriptorProto_ReservedRange() : DescriptorProto_ReservedRange(nullptr) {}
-  ~DescriptorProto_ReservedRange() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~DescriptorProto_ReservedRange() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.DescriptorProto.ReservedRange)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(DescriptorProto_ReservedRange* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -3939,7 +3966,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED UninterpretedOption
 
  public:
   UninterpretedOption() : UninterpretedOption(nullptr) {}
-  ~UninterpretedOption() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~UninterpretedOption() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.UninterpretedOption)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(UninterpretedOption* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -4211,7 +4241,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED SourceCodeInfo fina
 
  public:
   SourceCodeInfo() : SourceCodeInfo(nullptr) {}
-  ~SourceCodeInfo() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~SourceCodeInfo() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.SourceCodeInfo)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(SourceCodeInfo* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -4592,7 +4625,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED GeneratedCodeInfo f
 
  public:
   GeneratedCodeInfo() : GeneratedCodeInfo(nullptr) {}
-  ~GeneratedCodeInfo() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~GeneratedCodeInfo() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.GeneratedCodeInfo)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(GeneratedCodeInfo* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -4788,7 +4824,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED FeatureSetDefaults_
 
  public:
   FeatureSetDefaults_FeatureSetEditionDefault() : FeatureSetDefaults_FeatureSetEditionDefault(nullptr) {}
-  ~FeatureSetDefaults_FeatureSetEditionDefault() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~FeatureSetDefaults_FeatureSetEditionDefault() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.FeatureSetDefaults.FeatureSetEditionDefault)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(FeatureSetDefaults_FeatureSetEditionDefault* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -5006,7 +5045,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED ServiceOptions fina
 
  public:
   ServiceOptions() : ServiceOptions(nullptr) {}
-  ~ServiceOptions() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~ServiceOptions() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.ServiceOptions)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(ServiceOptions* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -5410,7 +5452,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED OneofOptions final 
 
  public:
   OneofOptions() : OneofOptions(nullptr) {}
-  ~OneofOptions() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~OneofOptions() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.OneofOptions)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(OneofOptions* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -5804,7 +5849,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MethodOptions final
 
  public:
   MethodOptions() : MethodOptions(nullptr) {}
-  ~MethodOptions() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~MethodOptions() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.MethodOptions)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(MethodOptions* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -6239,7 +6287,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MessageOptions fina
 
  public:
   MessageOptions() : MessageOptions(nullptr) {}
-  ~MessageOptions() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~MessageOptions() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.MessageOptions)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(MessageOptions* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -6683,7 +6734,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED FileOptions final :
 
  public:
   FileOptions() : FileOptions(nullptr) {}
-  ~FileOptions() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~FileOptions() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.FileOptions)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(FileOptions* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -7338,7 +7392,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED FieldOptions final 
 
  public:
   FieldOptions() : FieldOptions(nullptr) {}
-  ~FieldOptions() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~FieldOptions() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.FieldOptions)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(FieldOptions* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -7960,7 +8017,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED FeatureSetDefaults 
 
  public:
   FeatureSetDefaults() : FeatureSetDefaults(nullptr) {}
-  ~FeatureSetDefaults() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~FeatureSetDefaults() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.FeatureSetDefaults)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(FeatureSetDefaults* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -8177,7 +8237,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED ExtensionRangeOptio
 
  public:
   ExtensionRangeOptions() : ExtensionRangeOptions(nullptr) {}
-  ~ExtensionRangeOptions() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~ExtensionRangeOptions() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.ExtensionRangeOptions)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(ExtensionRangeOptions* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -8618,7 +8681,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED EnumValueOptions fi
 
  public:
   EnumValueOptions() : EnumValueOptions(nullptr) {}
-  ~EnumValueOptions() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~EnumValueOptions() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.EnumValueOptions)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(EnumValueOptions* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -9046,7 +9112,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED EnumOptions final :
 
  public:
   EnumOptions() : EnumOptions(nullptr) {}
-  ~EnumOptions() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~EnumOptions() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.EnumOptions)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(EnumOptions* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -9470,7 +9539,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED OneofDescriptorProt
 
  public:
   OneofDescriptorProto() : OneofDescriptorProto(nullptr) {}
-  ~OneofDescriptorProto() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~OneofDescriptorProto() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.OneofDescriptorProto)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(OneofDescriptorProto* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -9679,7 +9751,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED MethodDescriptorPro
 
  public:
   MethodDescriptorProto() : MethodDescriptorProto(nullptr) {}
-  ~MethodDescriptorProto() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~MethodDescriptorProto() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.MethodDescriptorProto)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(MethodDescriptorProto* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -9938,7 +10013,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED FieldDescriptorProt
 
  public:
   FieldDescriptorProto() : FieldDescriptorProto(nullptr) {}
-  ~FieldDescriptorProto() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~FieldDescriptorProto() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.FieldDescriptorProto)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(FieldDescriptorProto* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -10314,7 +10392,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED EnumValueDescriptor
 
  public:
   EnumValueDescriptorProto() : EnumValueDescriptorProto(nullptr) {}
-  ~EnumValueDescriptorProto() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~EnumValueDescriptorProto() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.EnumValueDescriptorProto)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(EnumValueDescriptorProto* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -10533,7 +10614,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED DescriptorProto_Ext
 
  public:
   DescriptorProto_ExtensionRange() : DescriptorProto_ExtensionRange(nullptr) {}
-  ~DescriptorProto_ExtensionRange() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~DescriptorProto_ExtensionRange() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.DescriptorProto.ExtensionRange)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(DescriptorProto_ExtensionRange* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -10747,7 +10831,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED ServiceDescriptorPr
 
  public:
   ServiceDescriptorProto() : ServiceDescriptorProto(nullptr) {}
-  ~ServiceDescriptorProto() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~ServiceDescriptorProto() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.ServiceDescriptorProto)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(ServiceDescriptorProto* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -10972,7 +11059,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED EnumDescriptorProto
 
  public:
   EnumDescriptorProto() : EnumDescriptorProto(nullptr) {}
-  ~EnumDescriptorProto() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~EnumDescriptorProto() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.EnumDescriptorProto)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(EnumDescriptorProto* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -11246,7 +11336,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED DescriptorProto fin
 
  public:
   DescriptorProto() : DescriptorProto(nullptr) {}
-  ~DescriptorProto() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~DescriptorProto() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.DescriptorProto)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(DescriptorProto* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -11601,7 +11694,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED FileDescriptorProto
 
  public:
   FileDescriptorProto() : FileDescriptorProto(nullptr) {}
-  ~FileDescriptorProto() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~FileDescriptorProto() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.FileDescriptorProto)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(FileDescriptorProto* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
@@ -12002,7 +12098,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED FileDescriptorSet f
 
  public:
   FileDescriptorSet() : FileDescriptorSet(nullptr) {}
-  ~FileDescriptorSet() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~FileDescriptorSet() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:google.protobuf.FileDescriptorSet)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(FileDescriptorSet* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {

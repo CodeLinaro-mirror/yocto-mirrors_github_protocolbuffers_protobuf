@@ -75,7 +75,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CppFileOptions fina
 
  public:
   CppFileOptions() : CppFileOptions(nullptr) {}
-  ~CppFileOptions() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~CppFileOptions() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:pb.file.CppFileOptions)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(CppFileOptions* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {

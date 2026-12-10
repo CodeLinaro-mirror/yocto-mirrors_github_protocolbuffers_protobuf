@@ -167,7 +167,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CppFeatures final :
 
  public:
   CppFeatures() : CppFeatures(nullptr) {}
-  ~CppFeatures() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~CppFeatures() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:pb.CppFeatures)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(CppFeatures* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {

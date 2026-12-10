@@ -435,12 +435,7 @@ inline void JavaFeatures::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
                offsetof(Impl_, utf8_validation_) +
                sizeof(Impl_::nest_in_file_class_));
 }
-JavaFeatures::~JavaFeatures() {
-  // @@protoc_insertion_point(destructor:pb.JavaFeatures)
-  SharedDtor(*this);
-}
-PROTOBUF_NO_CUSTOM_VTABLE_INLINE void JavaFeatures::SharedDtor(
-    MessageLite& self) {
+void JavaFeatures::SharedDtor(MessageLite& self) {
   JavaFeatures& this_ = static_cast<JavaFeatures&>(self);
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     this_.CheckHasBitConsistency();

@@ -79,7 +79,10 @@ class PROTOC_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED CSharpFeatures final 
 
  public:
   CSharpFeatures() : CSharpFeatures(nullptr) {}
-  ~CSharpFeatures() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~CSharpFeatures() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:pb.CSharpFeatures)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(CSharpFeatures* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {

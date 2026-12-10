@@ -238,12 +238,7 @@ PROTOBUF_NDEBUG_INLINE CppFileOptions::Impl_::Impl_(
 inline void CppFileOptions::SharedCtor(::_pb::Arena* PROTOBUF_NULLABLE arena) {
   new (&_impl_) Impl_(internal_visibility(), arena);
 }
-CppFileOptions::~CppFileOptions() {
-  // @@protoc_insertion_point(destructor:pb.file.CppFileOptions)
-  SharedDtor(*this);
-}
-PROTOBUF_NO_CUSTOM_VTABLE_INLINE void CppFileOptions::SharedDtor(
-    MessageLite& self) {
+void CppFileOptions::SharedDtor(MessageLite& self) {
   CppFileOptions& this_ = static_cast<CppFileOptions&>(self);
   if constexpr (::_pbi::DebugHardenCheckHasBitConsistency()) {
     this_.CheckHasBitConsistency();

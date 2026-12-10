@@ -75,7 +75,10 @@ class PROTOBUF_EXPORT  PROTOBUF_FUTURE_ADD_EARLY_WARN_UNUSED JsonEnumValueOption
 
  public:
   JsonEnumValueOptions() : JsonEnumValueOptions(nullptr) {}
-  ~JsonEnumValueOptions() PROTOBUF_FINAL;
+  PROTOBUF_ALWAYS_INLINE ~JsonEnumValueOptions() PROTOBUF_FINAL {
+    // @@protoc_insertion_point(destructor:pb.enumvalue.JsonEnumValueOptions)
+    SharedDtor(*this);
+  }
 
 #if defined(PROTOBUF_CUSTOM_VTABLE)
   void operator delete(JsonEnumValueOptions* PROTOBUF_NONNULL msg, ::std::destroying_delete_t) {
